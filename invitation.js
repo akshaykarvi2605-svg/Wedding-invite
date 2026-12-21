@@ -107,90 +107,13 @@
     union.disabled=motion.matches;
     $('openInvite').removeAttribute('tabindex');
   }
-  // Paint the visible parts of the same embrace on separate planes once.
-  // The wrist, the palm and the thumb then travel on compositor transforms.
-  function prepareGesture(picture){
-    if (union.querySelector('.grip')) return;
-    const body=document.createElement('span');
-    body.className='grip';
-    body.setAttribute('aria-hidden','true');
-    function plane(name,x,w) {
-      const c=document.createElement('canvas');
-      c.width=w; c.height=615; c.className=name;
-      c.style.left=(100*x/1660)+'%';c.style.width=(100*w/1660)+'%';
-      const ctx=c.getContext('2d');
-      ctx.translate(-x,0);
-      const wrap=document.createElement('span');wrap.className=name+'-plane';wrap.append(c);body.append(wrap);
-      return ctx;
-    }
-    function fill(ctx,curve,style){
-      ctx.fillStyle=style;ctx.fill(new Path2D(curve));
-    }
-    function art(ctx,path){
-      ctx.save();ctx.clip(new Path2D(path));ctx.drawImage(picture,0,0,1660,615);ctx.restore();
-    }
-    function shade(ctx,p,colors){
-      const g=ctx.createLinearGradient(...p);
-      colors.forEach(([k,v])=>g.addColorStop(k,v));return g;
-    }
-    // The palms overlap in the illustration. Extend the concealed edges
-    // with nearby skin texture, keeping the original contour at the wrist.
-    const palm=plane('palm',500,1160);
-    const heel='M574 433 C595 395 656 393 713 347 Q762 305 801 263 L914 281 L963 441 L926 487 C867 511 818 572 757 573 Q694 568 614 504 Q568 466 574 433 Z';
-    palm.save();
-    palm.clip(new Path2D(heel));
-    palm.drawImage(picture,826,246,251,152,555,236,449,370);
-    const tone=shade(palm,[787,279,820,566],[
-      [0,'#9a3e15d9'],[.31,'#dc7844d9'],[.6,'#ed9e60bf'],[.85,'#b25c2ccc'],[1,'#7b2d0ad9']
-    ]);
-    palm.fillStyle=tone;palm.fillRect(500,205,485,410);
-    fill(palm,'M618 395 Q750 351 870 458 Q750 342 618 395', '#9b361c70');
-    fill(palm,'M744 309 Q801 352 811 404 Q809 346 744 309', '#99361566');
-    const hollow=palm.createRadialGradient(672,453,42,672,453,171);
-    hollow.addColorStop(0,'#601b09ba');hollow.addColorStop(.91,'#8a2e1000');
-    palm.fillStyle=hollow;palm.fillRect(531,301,370,296);
-    palm.restore();
-    art(palm,'M856 148 L1166 0 H1660 V615 H966 L917 508 L914 460 Q909 391 869 345 Q845 317 801 289 L797 265 Z');
-    const curl=plane('curl',485,360);
-    const shadeFinger=shade(curl,[628,401,581,456],[[0,'#df8249'],[.48,'#b45325'],[1,'#7b280e']]);
-    fill(curl,'M636 386 C598 396 533 422 560 456 C565 465 577 473 589 474 Q596 495 625 507 Q639 533 672 538 Q693 556 714 558 L762 566 L769 493 L673 443 Z',shadeFinger);
-    fill(curl,'M571 464 Q583 435 623 417 Q595 435 589 473Z','#60160577');
-    fill(curl,'M597 484 Q604 462 640 452 Q619 464 627 507Z','#59140477');
-    art(curl,'M579 421 Q607 395 636 386 C651 379 672 393 665 412 C684 399 715 403 714 439 Q738 429 747 468 C760 463 776 475 773 494 Q765 533 764 574 L717 580 L669 535 Q653 498 609 458 Q586 441 580 421');
-    const blue=plane('beneath',0,930);
-    const bridge='M590 209 C647 223 720 233 767 261 Q806 287 852 335 L760 357 L584 285 Z';
-    blue.save();blue.clip(new Path2D(bridge));
-    blue.drawImage(picture,445,202,177,152,570,199,310,174);
-    fill(blue,bridge,shade(blue,[666,231,645,296],[[0,'#77738833'],[1,'#2d233ade']]));
-    blue.restore();
-    const knuckle='M0 0 H602 L611 214 Q581 251 644 276 Q677 288 749 281 Q781 280 793 290 C832 319 856 334 870 356 C899 411 914 447 909 503 L893 518 L873 506 L843 615 H765 L768 563 Q786 479 756 455 C716 410 683 372 639 382 Q612 387 573 421 Q582 440 616 467 Q661 506 664 543 L657 580 H0 Z';
-    // The shadow here comes from the inside of the curled fingers.
-    const hollowBlue='M558 381 Q669 305 783 420 L773 502 C725 442 662 349 570 424 Z';
-    blue.save();
-    blue.clip(new Path2D(hollowBlue));
-    blue.drawImage(picture,540,308,195,66,550,341,250,185);
-    fill(blue,hollowBlue,shade(blue,[666,346,619,424],[[0,'#39324477'],[.68,'#241b31de'],[1,'#190e24']]));
-    blue.restore();
-    art(blue,knuckle);
-    blue.save();
-    blue.globalCompositeOperation='source-atop';
-    const ridge=blue.createRadialGradient(678,273,2,678,273,103);
-    ridge.addColorStop(0,'#88869f');ridge.addColorStop(1,'#89849a00');
-    blue.fillStyle=ridge;blue.fillRect(575,198,209,172);
-    blue.restore();
-    const thumb=plane('caress',603,467);
-    art(thumb,'M624 245 Q630 232 672 230 L735 190 L854 202 L915 253 L876 338 Q870 342 861 337 L796 287 Q776 278 748 277 Q659 289 636 257 Q624 252 624 245');
-    union.append(body);
-  }
-
-  const paint=union.querySelector('img');
   function prepare(){
-    const parts=[paint,document.querySelector('.witnesses img')];
-    return Promise.all(parts.map(img=>img.decode ? img.decode() : new Promise((resolve,reject)=>{
+    const parts=cover.querySelectorAll('.hand img,.witnesses img');
+    return Promise.all(Array.from(parts,img=>img.decode ? img.decode() : new Promise((resolve,reject)=>{
       if(img.complete)return img.naturalWidth?resolve():reject();
       img.addEventListener('load',resolve,{once:true});
       img.addEventListener('error',reject,{once:true});
-    }))).then(()=>prepareGesture(paint));
+    })));
   }
   function playScene(){
     finishScene();

@@ -48,7 +48,7 @@ button{padding:0}h1,h2,h3,p{margin:0}h1,h2,h3,.signoff{font-family:var(--serif);
 .union-title h1{font:400 min(14.7cqh,10.6cqw)/1.11 Vows,var(--serif);margin:2.3cqh auto 0;white-space:nowrap;color:#721824;text-shadow:0 1px 2px #ffe7b0}
 .union-title em{font:italic 500 .59em/1 var(--serif);color:#a26a25;vertical-align:.15em;margin:0 .05em}
 .union{top:55%;width:min(91cqh,98cqw);transform-origin:center;outline-offset:-3px}
-.union img{width:100%}
+
 .union-foot{top:84%;width:100%}
 .wedding-day{color:#541f22;font:500 clamp(24px,4.3cqh,52px)/1.1 var(--serif);letter-spacing:-.025em}
 .place-name{font-size:clamp(10px,1.36cqh,16px);margin-top:1.25cqh;letter-spacing:.22em}
@@ -64,9 +64,9 @@ button{padding:0}h1,h2,h3,p{margin:0}h1,h2,h3,.signoff{font-family:var(--serif);
 .witnesses span{position:absolute;left:11.93%;top:62%;width:4.2%;height:10%;translate:-50% -50%;background:radial-gradient(ellipse,#fff9c2 2%,#ffc82188 25%,transparent 68%);animation:flame 1s ease-in-out infinite alternate}
 @keyframes flame{to{transform:translateY(-6%) scale(.85,1.2);opacity:.6}}
 @media(min-aspect-ratio:4/5){
- .union,.witnesses{-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent)}
+ .witnesses{-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent)}
  
- .union img{-webkit-mask-image:radial-gradient(ellipse 57% 90% at 50% 49%,#000 62%,#000c 74%,transparent 100%);mask-image:radial-gradient(ellipse 57% 90% at 50% 49%,#000 62%,#000c 74%,transparent 100%)}
+
 }
 @media(max-aspect-ratio:4/5){
  .vista{background:linear-gradient(to bottom,transparent,#fff0d8 39%,#fff0d8 50%,transparent 72%),url(assets/ghats.webp) top center/100% 75% no-repeat,#fff0d8}
@@ -103,20 +103,31 @@ button{padding:0}h1,h2,h3,p{margin:0}h1,h2,h3,.signoff{font-family:var(--serif);
 .radiance{background:radial-gradient(ellipse at 50% 39%,#fffdf0 0%,#fff6dba8 33%,transparent 77%);opacity:0}
 .divine.staging :is(.union-title,.union,.union-foot){visibility:hidden}
 .divine.staging .vision{visibility:visible;opacity:1}
-.union{aspect-ratio:1660/615}
-.union img{display:block}
-.grip{display:none}
-.playing .union{isolation:isolate;overflow:visible;-webkit-mask:none;mask:none}
-.playing .union img{position:relative;z-index:1;mix-blend-mode:plus-lighter;animation:finish-paint .36s 3.25s ease-in-out both}
-@keyframes finish-paint{from{opacity:0}to{opacity:1}}
-@keyframes finish-grip{from{opacity:1}to{opacity:0}}
-.playing .grip{display:block;position:absolute;inset:-65% 0;pointer-events:none;animation:finish-grip .36s 3.25s ease-in-out both}
-.grip span{position:absolute;top:28.26087%;left:0;width:100%;height:43.47826%;transform-origin:75% 53%;will-change:transform,translate}
-.grip canvas{position:absolute;top:0;height:100%;display:block}
-.grip .beneath-plane{transform-origin:18% 34%;animation:lower 2.86s cubic-bezier(.3,.12,.22,1) both,descend 3.03s cubic-bezier(.44,0,.28,1) both}
-.grip .palm-plane,.grip .caress-plane,.grip .curl-plane{animation:offer 2.9s cubic-bezier(.3,.11,.22,1) both,rise 3.12s cubic-bezier(.38,0,.28,1) both}
-.grip .caress{transform-origin:60% 47%;animation:rest 3.24s cubic-bezier(.42,0,.27,1) both}
-.grip .curl{transform-origin:77% 89%;animation:close-palm 3.16s cubic-bezier(.38,0,.28,1) both}
+.union{aspect-ratio:1660/615;overflow:visible;isolation:isolate}
+.blessing-art,.hand{display:block;position:absolute;pointer-events:none}
+.blessing-art{inset:-80% 0}
+.hand{height:auto;aspect-ratio:2/1;transform-origin:var(--pivot);transform:rotate(var(--angle))}
+.hand img{display:block;max-width:none;width:100%;height:auto}
+.shiva{--pivot:21% 29%;--angle:8.5deg;left:-3.2%;top:27.3%;width:77.5%;overflow:hidden;filter:drop-shadow(0 3px 3px #430e083b)}
+.parvati{--pivot:68% 44%;--angle:-9.75deg;left:27%;top:30%;width:79.5%}
+.parvati:not(.thumb){-webkit-mask-image:linear-gradient(169deg,#000 84%,transparent 99%);mask-image:linear-gradient(169deg,#000 84%,transparent 99%)}
+/* One unbroken palm underneath. Repeat only the visible thumb, using the
+   identical pose and timing, to put Shiva's fingers between hers. */
+.thumb img{clip-path:polygon(12% 5%,43% 13%,49% 28%,44% 38%,38% 37%,35% 36%,33% 36%,31% 35%,30% 34%,24% 33%,14% 27%)}
+@media(min-aspect-ratio:4/5){
+ .blessing-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+}
+.playing .hand{will-change:transform}
+.playing .shiva{animation:descend 3.1s cubic-bezier(.32,.08,.25,1) both}
+.playing .parvati{animation:offer 3.26s cubic-bezier(.31,.09,.26,1) both}
+@keyframes descend{
+ from{transform:translate3d(-56%,-35%,0) rotate(-10deg)}
+ to{transform:translate3d(0,0,0) rotate(var(--angle))}
+}
+@keyframes offer{
+ from{transform:translate3d(60%,42%,0) rotate(15deg)}
+ to{transform:translate3d(0,0,0) rotate(var(--angle))}
+}
 .playing .union{will-change:transform;animation:lift-blessing 5.28s linear both}
 .playing .vision{visibility:visible;animation:fade-scene 5.28s linear both}
 .playing .witnesses{animation:witness 4.75s ease-in-out both}
@@ -129,24 +140,10 @@ button{padding:0}h1,h2,h3,p{margin:0}h1,h2,h3,.signoff{font-family:var(--serif);
  53%{transform:translate3d(0,-15cqh,0) scale(1.1);animation-timing-function:cubic-bezier(.41,0,.15,1)}
  98%,100%{transform:translate3d(0,0,0) scale(1)}
 }
-@keyframes lower{from{transform:translate3d(-44%,0,0) rotate(-5deg)}to{transform:translate3d(0,0,0) rotate(0deg)}}
-@keyframes offer{from{transform:translate3d(45%,0,0) rotate(11deg)}to{transform:translate3d(0,0,0) rotate(0deg)}}
-@keyframes descend{from{translate:0 -42%}to{translate:0 0}}
-@keyframes rise{from{translate:0 38%}to{translate:0 0}}
-@keyframes rest{0%,45%{transform:rotate(10deg)}100%{transform:rotate(0deg)}}
-@keyframes close-palm{0%,43%{transform:rotate(-5deg)}100%{transform:rotate(0deg)}}
 @keyframes fade-scene{0%,55%{opacity:1}82%,100%{opacity:0}}
 @keyframes bless{0%,100%{opacity:0}52%{opacity:.32}}
 @keyframes witness{0%{transform:translate3d(0,6%,0) scale(1.035)}60%{transform:none}100%{transform:translate3d(0,15%,0) scale(.97)}}
 @keyframes hide-skip{0%,78%{opacity:1}100%{opacity:0;visibility:hidden}}
-@media(min-aspect-ratio:4/5){
- .playing .grip{mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent)}
- .playing .grip span{mask-image:radial-gradient(ellipse 57% 90% at 50% 49%,#000 62%,#000c 74%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 57% 90% at 50% 49%,#000 62%,#000c 74%,transparent 100%)}
- .playing .union img{mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),radial-gradient(ellipse 57% 90% at 50% 49%,#000 62%,#000c 74%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
-}
-@media(max-aspect-ratio:4/5){
- .grip .palm-plane{-webkit-mask-image:linear-gradient(175deg,#000 89%,transparent 99%);mask-image:linear-gradient(175deg,#000 89%,transparent 99%)}
-}
 @keyframes arrive{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
 .sky i{display:block;position:absolute;top:-3%;left:var(--x);width:var(--size);height:calc(var(--size)*1.5);border-radius:75% 12% 75% 17%;background:linear-gradient(125deg,#fcceba 12%,#cc625d 76%,#a34745 100%);animation:shower var(--duration) var(--offset) linear infinite;opacity:0}
 .sky i:nth-child(3n){background:radial-gradient(ellipse,#fffdcf,#deb064 55%,transparent 71%);filter:drop-shadow(0 0 4px #f0b555)}
@@ -183,17 +180,12 @@ footer .credits{font:italic 500 1.25rem/1.35 var(--serif);color:#e3c891;letter-s
  .date-section .chapter-copy h2{font-size:2.5rem}.scroll-mount{padding-top:1rem;min-height:355px}
  .date-section{padding-bottom:0}.date-section .chapter-copy h2{margin:.3rem 0 .55rem}
 }
-@media(max-aspect-ratio:4/5){
- .union img{-webkit-mask-image:linear-gradient(175deg,#000 85%,transparent 99%);mask-image:linear-gradient(175deg,#000 85%,transparent 99%)}
-}
+
 @media(max-aspect-ratio:4/5){
  .vista{background:linear-gradient(to bottom,transparent,#fff0d8 31%,#fff0d8 100%),url(assets/ghats.webp) top center/100% 70% no-repeat,#fff0d8}
- .union img{-webkit-mask-image:linear-gradient(175deg,#000 89%,transparent 99%);mask-image:linear-gradient(175deg,#000 89%,transparent 99%)}
+
 }
-@media(min-aspect-ratio:4/5){
- 
- 
-}
+
 #itinerary .event-art{width:90px;height:90px;border:0;border-radius:0;background:transparent url(assets/rituals.webp) 2% 2%/210% 210% no-repeat;margin-bottom:6px}
 #itinerary .haldi .event-art{background-position:98% 2%}
 #itinerary .evening .event-art{background-position:2% 98%}
