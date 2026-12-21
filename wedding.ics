@@ -5,11 +5,15 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:20270228T064400Z-akshay-yashada@akshaykarvi2605-svg.github.io
-DTSTAMP:20261125T000000Z
+DTSTAMP:20261221T160000Z
+SEQUENCE:1
 DTSTART:20270228T064400Z
+DTEND:20270228T113000Z
 SUMMARY:Akshay Karvi and Yashada Ghady's Wedding
-DESCRIPTION:Wedding Muhurtham at 12:14 PM IST.
-LOCATION:Avyaya\, K.T. Hill Resort\, Shirsad\, Vasai-Virar\,
-  Maharashtra – 401303
+DESCRIPTION:Wedding Muhurtham at 12:14 PM IST.\nLunch 1:30–3:30 PM IST.
+ \nReception until 5:00 PM IST.
+LOCATION:Kumudini Banquet\, Avhyay Resort (K.T. Hill Resort)\,
+  Mumbai-Ahmedabad Highway No. 48\, Shirsad\, Virar Phata\, Virar (East)\,
+  Maharashtra - 401303
 END:VEVENT
 END:VCALENDAR

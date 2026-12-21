@@ -44,8 +44,7 @@
   };
 
   const entrance = $('entrance'), curtains = $('curtains'), sheet = $('coupleSheet');
-  const wax = $('wax'), envelope = $('envelope');
-  let partAmount = 0, curtainDrag = null, revealTimer, scrollTimer;
+  let partAmount = 0, curtainDrag = null, revealTimer;
   let entered = false, focusOnReveal = false;
 
   function drawCurtains(amount) {
@@ -91,22 +90,62 @@
     finishEntrance();
   };
 
-  function resetEnvelope() {
-    clearTimeout(scrollTimer);
-    envelope.classList.remove('opening');
-    wax.removeAttribute('aria-busy');
+  document.documentElement.classList.remove('prelude');
+  const cover=$('cover'), union=$('union'), skip=$('skipScene');
+  let animationEnd,loadingTimer,cue=0;
+  for(let i=0;i<21;i++){
+    const flake=document.createElement('i');
+    flake.style.cssText='--x:'+((i*43+4)%101)+'%;--size:'+(3+(i*7%9))+'px;--duration:'+(8+i%7)+'s;--offset:-'+(i*1.76%14)+'s';
+    $('sky').appendChild(flake);
   }
-  wax.onclick = () => {
-    if (wax.hasAttribute('aria-busy')) return;
-    wax.setAttribute('aria-busy','true');
-    envelope.classList.add('opening');
-    scrollTimer = setTimeout(() => {
-      focusOnReveal = true;
-      entrance.scrollIntoView({behavior:behavior(), block:'start'});
-      if (entered || !('IntersectionObserver' in window)) finishEntrance();
-    }, motion.matches ? 0 : 1080);
+  function finishScene(){
+    ++cue;
+    clearTimeout(animationEnd);
+    clearTimeout(loadingTimer);
+    cover.classList.remove('playing','staging','paused');
+    skip.hidden=true;
+    union.disabled=motion.matches;
+    $('openInvite').removeAttribute('tabindex');
+  }
+  const painting=new Image();
+  painting.src='assets/reach.webp';
+  const ready=Promise.all([painting,document.querySelector('.witnesses img'),union.querySelector('img')].map(img=>img.decode ? img.decode() : Promise.resolve()));
+  ready.catch(()=>{});
+  function playScene(){
+    finishScene();
+    if(motion.matches) return;
+    const id=cue;
+    cover.classList.add('staging');
+    skip.hidden=false;
+    union.disabled=true;
+    $('openInvite').tabIndex=-1;
+    loadingTimer=setTimeout(finishScene,4500);
+    ready.then(()=>requestAnimationFrame(()=>{
+      if(id!==cue)return;
+      clearTimeout(loadingTimer);
+      cover.classList.replace('staging','playing');
+      animationEnd=setTimeout(finishScene,4700);
+    })).catch(()=>{if(id===cue)finishScene()});
+  }
+  skip.onclick=()=>{finishScene();$('openInvite').focus({preventScroll:true})};
+  union.onclick=playScene;
+  $('replayScene').onclick=()=>{
+    cover.scrollIntoView({behavior:'instant'});
+    playScene();
   };
-
+  $('replay').onclick=()=>{
+    history.replaceState(null,'',location.pathname+location.search+'#cover');
+    location.reload();
+  };
+  $('openInvite').addEventListener('click',()=>{focusOnReveal=true;finishScene()});
+  if(!location.hash || location.hash==='#cover')playScene();else finishScene();
+  motion.addEventListener?.('change',finishScene);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting){finishScene();cover.classList.add('paused')}
+      else cover.classList.remove('paused');
+    }).observe(cover);
+  }
   if ('IntersectionObserver' in window) {
     const arrival = new IntersectionObserver(([entry]) => {
       entrance.classList.toggle('in-view',entry.isIntersecting);
@@ -114,9 +153,6 @@
       else clearTimeout(revealTimer);
     }, {rootMargin:'0px 0px -25% 0px'});
     arrival.observe(entrance);
-    new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting && entry.boundingClientRect.bottom <= innerHeight / 2) resetEnvelope();
-    }, {rootMargin:'-10% 0px 0px 0px'}).observe(wax);
   } else {
     finishEntrance();
   }
@@ -253,6 +289,6 @@
       else status.textContent=canonical;
     } catch(error){if(error.name!=='AbortError')status.textContent=canonical;}
   };
-  $('replay').onclick=()=>{location.replace(location.href.split('#')[0]+'#cover');location.reload();};
   if(!location.hash)history.scrollRestoration='manual';
 })();
+
