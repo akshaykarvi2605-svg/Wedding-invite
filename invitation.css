@@ -104,40 +104,25 @@ button{padding:0}h1,h2,h3,p{margin:0}h1,h2,h3,.signoff{font-family:var(--serif);
 .divine.staging :is(.union-title,.union,.union-foot){visibility:hidden}
 .divine.staging .vision{visibility:visible;opacity:1}
 .union{aspect-ratio:1660/615;overflow:visible;isolation:isolate}
-.blessing-art,.hand{display:block;position:absolute;pointer-events:none}
-.blessing-art{inset:-80% 0}
-.hand{height:auto;aspect-ratio:2/1;transform-origin:var(--pivot);transform:rotate(var(--angle))}
-.hand img{display:block;max-width:none;width:100%;height:auto}
-.shiva{--pivot:21% 29%;--angle:8.5deg;left:-3.2%;top:27.3%;width:77.5%;overflow:hidden;filter:drop-shadow(0 3px 3px #430e083b)}
-.parvati{--pivot:68% 44%;--angle:-9.75deg;left:27%;top:30%;width:79.5%}
-.parvati:not(.thumb){-webkit-mask-image:linear-gradient(169deg,#000 84%,transparent 99%);mask-image:linear-gradient(169deg,#000 84%,transparent 99%)}
-/* One unbroken palm underneath. Repeat only the visible thumb, using the
-   identical pose and timing, to put Shiva's fingers between hers. */
-.thumb img{clip-path:polygon(12% 5%,43% 13%,49% 28%,44% 38%,38% 37%,35% 36%,33% 36%,31% 35%,30% 34%,24% 33%,14% 27%)}
+.blessing-art,.held,.gesture{display:block;width:100%;pointer-events:none}
+.blessing-art{position:absolute;inset:-42.27642% 0}
+.held{position:absolute;top:22.90749%}
+.gesture{opacity:0}
+.drawn .gesture{opacity:1}
+.drawn .held{display:none}
 @media(min-aspect-ratio:4/5){
- .blessing-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-}
-.playing .hand{will-change:transform}
-.playing .shiva{animation:descend 3.1s cubic-bezier(.32,.08,.25,1) both}
-.playing .parvati{animation:offer 3.26s cubic-bezier(.31,.09,.26,1) both}
-@keyframes descend{
- from{transform:translate3d(-56%,-35%,0) rotate(-10deg)}
- to{transform:translate3d(0,0,0) rotate(var(--angle))}
-}
-@keyframes offer{
- from{transform:translate3d(60%,42%,0) rotate(15deg)}
- to{transform:translate3d(0,0,0) rotate(var(--angle))}
+ .blessing-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent 97%);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent 97%)}
 }
 .playing .union{will-change:transform;animation:lift-blessing 5.28s linear both}
 .playing .vision{visibility:visible;animation:fade-scene 5.28s linear both}
 .playing .witnesses{animation:witness 4.75s ease-in-out both}
 .playing .radiance{animation:bless 1.72s 2.08s ease-in-out both;z-index:2}
-.playing .union-title,.playing .union-foot{animation:arrive 1.12s 3.93s cubic-bezier(.22,.63,.2,1) both}
-.playing .union-foot{animation-delay:4.08s}
+.playing .union-title,.playing .union-foot{animation:arrive 1.05s 4.08s cubic-bezier(.22,.63,.2,1) both}
+.playing .union-foot{animation-delay:4.16s}
 .playing .skip-scene{animation:hide-skip 4.18s forwards}
 @keyframes lift-blessing{
  0%{transform:translate3d(0,-17cqh,0) scale(1.16);animation-timing-function:cubic-bezier(.25,.1,.55,1)}
- 53%{transform:translate3d(0,-15cqh,0) scale(1.1);animation-timing-function:cubic-bezier(.41,0,.15,1)}
+ 60%{transform:translate3d(0,-14cqh,0) scale(1.115);animation-timing-function:cubic-bezier(.41,0,.15,1)}
  98%,100%{transform:translate3d(0,0,0) scale(1)}
 }
 @keyframes fade-scene{0%,55%{opacity:1}82%,100%{opacity:0}}
@@ -149,7 +134,7 @@ button{padding:0}h1,h2,h3,p{margin:0}h1,h2,h3,.signoff{font-family:var(--serif);
 .sky i:nth-child(3n){background:radial-gradient(ellipse,#fffdcf,#deb064 55%,transparent 71%);filter:drop-shadow(0 0 4px #f0b555)}
 @keyframes shower{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}10%,72%{opacity:.66}40%{transform:translate3d(21px,42cqh,0) rotate(153deg) rotateY(144deg)}100%{opacity:0;transform:translate3d(-12px,105cqh,0) rotate(332deg) rotateY(360deg)}}
 .divine.paused *{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){.vision,.sky,#replayScene,.skip-scene{display:none}.union{cursor:auto}}
+@media(prefers-reduced-motion:reduce){.vision,.sky,.skip-scene{display:none}}
 .entrance{min-height:max(720px,94svh)}
 .couple-sheet{width:min(88%,500px);padding:5rem 1rem 1.7rem}
 .couple-sheet h2{font-size:clamp(2.3rem,6.5vw,3.6rem);margin:1.1rem 0;line-height:.93}
