@@ -6,6 +6,30 @@
 <meta name="description" content="You are warmly invited to the wedding of Akshay Karvi and Yashada Ghady on Sunday, 28 February 2027, at Avyaya, K.T. Hill Resort.">
 <meta property="og:title" content="Akshay & Yashada · 28 February 2027"><meta property="og:description" content="A wedding invitation, sealed with love."><meta property="og:image" content="https://akshaykarvi2605-svg.github.io/Wedding-invite/assets/invitation-preview.jpg"><meta property="og:type" content="website">
 <link rel="icon" href="assets/seal.webp"><link rel="preload" as="image" href="assets/envelope.webp"><link rel="preload" as="image" href="assets/table.webp"><link rel="preload" as="font" type="font/woff2" href="assets/cormorant-garamond.woff2" crossorigin><link rel="stylesheet" href="invitation.css?v=unseal2"><script defer src="invitation.js?v=unseal2"></script>
+<style>
+.itinerary{padding:clamp(3.5rem,7vw,6.5rem) max(6vw,calc((100vw - 1150px)/2));background:#f9f3e6;text-align:center;border-bottom:1px solid #cbbc9f}
+.itinerary .section-heading{padding:0}.itinerary .section-heading h2{margin:1rem 0 2.5rem}
+.itinerary-days{display:grid;gap:2.5rem;margin:auto;max-width:1040px}
+.day-heading{font:500 clamp(1.8rem,3.4vw,2.5rem)/1.1 var(--serif);color:var(--wine);margin-bottom:1.15rem}
+.day-heading span{display:block;font:500 .74rem/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#715b40;margin-bottom:.4rem}
+.event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;text-align:center}
+.event-card{position:relative;isolation:isolate;min-height:225px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.65rem 1.2rem;background:#fff7e8 url(assets/paper.webp) center/cover;color:var(--wine);border:1px solid #b7a17b;box-shadow:0 6px 14px #47321e17}
+.event-card:before{content:"";position:absolute;inset:7px;border:1px solid #aa916866;pointer-events:none}
+.event-card:after{content:"";position:absolute;inset:0;z-index:-1;background:var(--event-wash,#dcc8a135)}
+.event-card .event-art{display:grid;place-items:center;width:46px;height:46px;border:1px solid #aa916877;border-radius:50%;margin-bottom:13px;color:#806037;background:#fff6e25e}
+.event-art svg{width:28px;height:25px}
+.event-card h4{font:500 clamp(1.75rem,2.7vw,2.4rem)/.99 var(--serif);letter-spacing:-.025em;margin:0 0 .6rem}
+.event-card .event-time{font:500 .86rem/1.5 var(--sans);font-variant-numeric:tabular-nums;color:#46372d}
+.event-description,.dress-code{font-size:.76rem;color:#58483a;margin-top:.45rem;line-height:1.5}
+.engagement{--event-wash:#c3909b2c}.haldi{--event-wash:#f2d18a42}.evening{--event-wash:#a0aa8a24}.wedding-event{--event-wash:#b58e4b20}
+.wedding-grid{grid-template-columns:minmax(0,1fr);max-width:570px;margin:auto}
+.wedding-event{min-height:190px}.pastel-swatches{display:inline-flex;gap:3px;vertical-align:middle;margin-right:5px}
+.pastel-swatches i{width:10px;height:10px;border:1px solid #8f7d6370;border-radius:50%;background:#e3adbb}.pastel-swatches i:nth-child(2){background:#f0d993}.pastel-swatches i:nth-child(3){background:#adbea2}.pastel-swatches i:nth-child(4){background:#c0b6d9}
+.itinerary-zone{font-size:.72rem;color:#65564a;margin-top:1.5rem}
+@media(max-width:760px){.itinerary{padding:3.5rem 1.45rem}.itinerary .section-heading h2{margin-bottom:2rem}.event-grid{grid-template-columns:1fr;gap:.85rem}.event-card{min-height:0;flex-direction:row;text-align:left;justify-content:flex-start;gap:1rem;padding:1.45rem 1.2rem}.event-card .event-art{flex:none;margin:0;width:42px;height:42px}.event-card h4{font-size:2rem}.event-card .event-copy{min-width:0}.itinerary-days{gap:2.1rem}.event-card .event-time{font-size:.83rem}.wedding-grid{max-width:none}}
+@media(max-width:370px){.itinerary{padding-inline:1rem}.event-card{padding:1.35rem .9rem;gap:.7rem}.event-card .event-art{width:34px;height:34px}.event-art svg{width:22px;height:20px}.event-card h4{font-size:1.8rem}}
+@media(prefers-reduced-motion:no-preference){.event-card.arriving{animation:invite-arrive .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--stagger,0ms)}@keyframes invite-arrive{from{transform:translateY(14px);opacity:.25}to{transform:none;opacity:1}}}
+</style>
 </head><body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="lotus" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 26C18 21 16 13 24 4c8 9 6 17 0 22Zm0 0C14 25 9 18 9 10c8 1 13 6 15 16Zm0 0c10-1 15-8 15-16-8 1-13 6-15 16Z"/><path d="M24 26C13 30 5 23 2 17c9-1 15 2 22 9Zm0 0c11 4 19-3 22-9-9-1-15 2-22 9ZM13 30h22"/></g></symbol>
@@ -17,7 +41,7 @@
 </defs></svg>
 <a href="#date" class="skip">Skip to wedding details</a>
 <header class="mast"><a class="brand" href="#cover" aria-label="Akshay and Yashada, invitation cover"><span class="monogram" aria-hidden="true">A<i>Y</i></span><span class="brand-words">The Wedding Invitation</span></a><div class="tools"><button id="music" aria-pressed="false"><svg class="icon"><use href="#sound"/></svg><span>Sound off</span></button><button id="menuToggle" aria-label="Invitation menu" aria-expanded="false" aria-controls="menu"><svg class="icon"><use href="#menuicon"/></svg></button></div><div class="progress" aria-hidden="true"><i id="progress"></i></div></header>
-<nav id="menu" aria-label="Invitation chapters" hidden><a href="#cover">The envelope</a><a href="#entrance">Our invitation</a><a href="#date">The wedding day</a><a href="#keepsakes">The invitation cards</a><a href="#message">A little note</a><a href="#venue">The venue</a><a href="#blessings">Your blessings</a></nav>
+<nav id="menu" aria-label="Invitation chapters" hidden><a href="#cover">The envelope</a><a href="#entrance">Our invitation</a><a href="#date">The wedding day</a><a href="#itinerary">Wedding celebrations</a><a href="#keepsakes">The invitation cards</a><a href="#message">A little note</a><a href="#venue">The venue</a><a href="#blessings">Your blessings</a></nav>
 <main>
 <section id="cover" class="cover" aria-labelledby="title"><div class="cover-frame"></div><div class="cover-grid">
 <div class="hero-copy"><div class="ornament"><span></span><svg><use href="#lotus"/></svg><span></span></div><p class="eyebrow">The wedding of</p><h1 id="title"><span>Akshay</span><span><em>&amp;</em> Yashada</span></h1><div class="date-line"><span></span><p>Sunday, 28 February 2027</p><span></span></div><p class="hero-place">Vasai-Virar, Maharashtra</p></div>
@@ -39,6 +63,24 @@
 <div class="scroll-mount"><div class="scroll-object" id="scrollObject"><img class="rod top" src="assets/rod.webp" alt="" loading="lazy"><div class="scroll-clip" id="roll"><div class="scroll-writing"><p class="eyebrow">Sunday</p><strong>28</strong><span>February 2027</span><i></i><p>Wedding Muhurtham</p><b>12:14 PM IST</b></div></div><img class="rod bottom" src="assets/rod.webp" alt="" loading="lazy"><button id="tassel" class="tassel" aria-label="Drag down to unroll the invitation. Use arrow keys to adjust, or press to open." aria-controls="roll"><img draggable="false" src="assets/tassel.webp" alt="" loading="lazy"></button></div><button class="text-link" id="unroll">Ceremony details</button></div>
 </section>
 <section class="count-section" aria-label="Countdown to the wedding"><div><p class="eyebrow">Until the Muhurtham</p><h2 id="clockTitle">Counting the <em>moments.</em></h2></div><div class="count" role="timer" aria-label="Time until the wedding"><div><b>00</b><small>Days</small></div><div><b>00</b><small>Hours</small></div><div><b>00</b><small>Minutes</small></div><div><b>00</b><small>Seconds</small></div></div></section>
+<section id="itinerary" class="itinerary" aria-labelledby="itineraryTitle">
+<div class="section-heading"><div class="ornament"><span></span><svg><use href="#lotus"/></svg><span></span></div><h2 id="itineraryTitle">Wedding <em>celebrations.</em></h2></div>
+<div class="itinerary-days">
+  <div class="itinerary-day"><h3 class="day-heading"><span>Saturday</span>27 February 2027</h3>
+    <div class="event-grid">
+      <article class="event-card engagement"><div class="event-art"><svg><use href="#lotus"/></svg></div><div class="event-copy"><h4>Engagement</h4><p class="event-time">11:30 AM – 1:00 PM</p></div></article>
+      <article class="event-card haldi"><div class="event-art"><svg><use href="#lotus"/></svg></div><div class="event-copy"><h4>Haldi</h4><p class="event-time">5:00 PM – 7:00 PM</p><p class="dress-code"><span class="pastel-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Dress code: Pastel colours</p></div></article>
+      <article class="event-card evening"><div class="event-art"><svg><use href="#sound"/></svg></div><div class="event-copy"><h4>Fun, Games &amp; DJ Night</h4><p class="event-time">8:00 PM onwards</p><p class="event-description">Hosted activities, games and music</p></div></article>
+    </div>
+  </div>
+  <div class="itinerary-day"><h3 class="day-heading"><span>Sunday</span>28 February 2027</h3>
+    <div class="event-grid wedding-grid">
+      <article class="event-card wedding-event"><div class="event-art"><svg><use href="#lotus"/></svg></div><div class="event-copy"><h4>Wedding &amp; Reception</h4><p class="event-time">12:14 PM — Wedding Muhurtham</p><p class="event-description">Followed by the reception until 5:00 PM</p></div></article>
+    </div>
+  </div>
+</div>
+<p class="itinerary-zone">All timings are in IST.</p>
+</section>
 <section id="keepsakes" class="keepsakes"><div class="section-heading"><p class="eyebrow">The invitation suite</p><h2>A few <em>keepsakes.</em></h2></div><div class="deck" id="deck" tabindex="0" aria-label="Swipe through three invitation cards"><article class="card family"><svg><use href="#lotus"/></svg><p class="eyebrow">Our families</p><h3>With their blessings</h3><p>Mrs. Netra &amp; Mr. Mahendra Karvi</p><i>and</i><p>Mrs. Radha &amp; Mr. Balkrishna Ghady</p></article><article class="card ceremony"><svg><use href="#calendar"/></svg><p class="eyebrow">The wedding</p><h3>Akshay &amp; Yashada</h3><p>Sunday, 28 February 2027</p><i>Wedding Muhurtham</i><p>12:14 PM IST</p></article><article class="card place"><svg><use href="#pin"/></svg><p class="eyebrow">The venue</p><h3>Avyaya</h3><p>K.T. Hill Resort, Shirsad</p><i>Vasai-Virar</i><p>Maharashtra – 401303</p></article></div>
 <div class="deck-controls"><button id="cardPrev" aria-label="Previous invitation card">‹</button><p id="cardStatus" aria-live="polite">1 of 3</p><button id="cardNext" aria-label="Next invitation card">›</button></div></section>
 <section id="message" class="section message-section"><div class="chapter-copy"><h2>A note <em>from us.</em></h2><button class="text-link" id="revealNote">Read our note</button></div><div class="foil-mount"><div class="scratch-card" id="scratchCard"><div class="hidden-note" id="hiddenNote" aria-hidden="true"><svg><use href="#lotus"/></svg><p>It means the world to have you beside us as we begin our life together.</p><i>Akshay &amp; Yashada</i></div><canvas id="foil" aria-label="Scratchable gold leaf"></canvas></div></div></section>
@@ -47,4 +89,7 @@
 </section></main>
 <footer><div class="signoff">Akshay <em>&amp;</em> Yashada</div><p>28 February 2027</p><div class="foot-actions"><button id="share">Share invitation</button><a href="https://wa.me/?text=You%20are%20invited%20to%20Akshay%20%26%20Yashada%E2%80%99s%20wedding%20on%2028%20February%202027.%20https%3A%2F%2Fakshaykarvi2605-svg.github.io%2FWedding-invite%2F" target="_blank" rel="noopener">WhatsApp</a><button id="replay">Replay invitation</button></div><p id="shareStatus" role="status"></p></footer>
 <audio id="score" loop preload="none" src="assets/jasmine-prelude.mp3"></audio>
+<script>
+(()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('arriving');observer.unobserve(entry.target);}}},{threshold:.15});document.querySelectorAll('#itinerary .event-card').forEach((card,i)=>{card.style.setProperty('--stagger',(i%3)*85+'ms');observer.observe(card);});})();
+</script>
 </body></html>
