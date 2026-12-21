@@ -458,44 +458,6 @@
   deck.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();toCard(deckIndex+(e.key==='ArrowRight'?1:-1));}};
   window.addEventListener('resize',syncDeck);syncDeck();
 
-  const foil=$('foil'), card=$('scratchCard'),note=$('hiddenNote'),ctx=foil.getContext('2d',{willReadFrequently:true});
-  let scratchId=null,last=null,checkTime=0,read=false,touched=false;
-  foil.width=648;foil.height=400;
-  function paintFoil(texture){
-    if(touched||read||!ctx)return;
-    ctx.globalCompositeOperation='source-over';ctx.fillStyle='#cba559';ctx.fillRect(0,0,648,400);
-    if(texture)ctx.drawImage(texture,0,0,648,400);
-    ctx.strokeStyle='#735025';ctx.lineWidth=1;ctx.strokeRect(18,18,612,364);
-    ctx.fillStyle='#553517';ctx.textAlign='center';ctx.font='italic 500 52px Cormorant,Georgia,serif';ctx.fillText('A note for you',324,210);
-    ctx.strokeStyle='#795b32';ctx.beginPath();ctx.moveTo(288,241);ctx.lineTo(360,241);ctx.stroke();
-  }
-  paintFoil();
-  const texture=new Image();texture.onload=()=>{paintFoil(texture);document.fonts?.ready.then(()=>paintFoil(texture));};
-  function loadFoil(){texture.src='assets/foil.webp';}
-  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){loadFoil();io.disconnect();}},{rootMargin:'400px'});io.observe(card);}else loadFoil();
-  function revealNote(){read=true;card.classList.add('revealed');note.removeAttribute('aria-hidden');$('revealNote').textContent='Note revealed';$('revealNote').disabled=true;}
-  function scratchPoint(e){
-    const rect=foil.getBoundingClientRect(), dx=e.clientX-rect.left-rect.width/2,dy=e.clientY-rect.top-rect.height/2;
-    const angle=2*Math.PI/180, x=(dx*Math.cos(angle)-dy*Math.sin(angle))/foil.clientWidth+.5,y=(dx*Math.sin(angle)+dy*Math.cos(angle))/foil.clientHeight+.5;
-    return [x*foil.width,y*foil.height];
-  }
-  function erase(e){
-    if(read||!ctx)return;
-    touched=true;const p=scratchPoint(e);
-    ctx.globalCompositeOperation='destination-out';ctx.lineWidth=55;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(...(last||p));ctx.lineTo(p[0]+.01,p[1]+.01);ctx.stroke();last=p;
-  }
-  function coverage(){
-    if(read||!ctx)return;
-    const data=ctx.getImageData(0,0,foil.width,foil.height).data;
-    let erased=0,total=0;
-    for(let y=5;y<foil.height;y+=12){for(let x=5;x<foil.width;x+=12){if(data[(y*foil.width+x)*4+3]<64)erased++;total++;}}
-    if(erased/total>.54)revealNote();
-  }
-  foil.onpointerdown=e=>{if(read||!e.isPrimary||e.button!==0)return;scratchId=e.pointerId;last=null;foil.setPointerCapture(e.pointerId);erase(e);};
-  foil.onpointermove=e=>{if(scratchId!==e.pointerId)return;const events=e.getCoalescedEvents?.();(events?.length?events:[e]).forEach(erase);if(performance.now()-checkTime>180){checkTime=performance.now();coverage();}};
-  foil.onpointerup=foil.onpointercancel=e=>{if(e.pointerId===scratchId){scratchId=null;last=null;coverage();}};
-  $('revealNote').onclick=revealNote;
-
   function openDoors(){
     const open=!$('doorframe').classList.contains('doors-open');
     $('doorframe').classList.toggle('doors-open',open);$('address').inert=!open;$('address').setAttribute('aria-hidden',String(!open));
