@@ -170,34 +170,33 @@ footer .credits{font:italic 500 1.25rem/1.35 var(--serif);color:#e3c891;letter-s
 
 }
 
-#itinerary .event-art{width:90px;height:90px;border:0;border-radius:0;background:transparent url(assets/rituals.webp) 2% 2%/210% 210% no-repeat;margin-bottom:6px}
-#itinerary .haldi .event-art{background-position:98% 2%}
-#itinerary .evening .event-art{background-position:2% 98%}
-#itinerary .wedding-event .event-art{background-position:98% 98%}
+#itinerary .event-art{width:90px;height:90px;border:0;border-radius:0;background:transparent url(assets/rituals.webp) 4.5% 4.5%/210% 210% no-repeat;margin-bottom:6px}
+#itinerary .haldi .event-art{background-position:96% 4.5%}
+#itinerary .evening .event-art{background-position:4% 96%}
+#itinerary .wedding-event .event-art{background-position:96% 96%}
 #itinerary .event-art svg{display:none}
 #itinerary .event-description,#itinerary .dress-code{font-size:.85rem}
 #itinerary .event-time{font-size:.92rem}
-#itinerary .event-card{padding-top:1.2rem}
+#itinerary .event-card{padding-top:1.2rem;justify-content:flex-start}
+#itinerary .event-copy{width:100%;text-align:center;text-wrap:balance}
+#itinerary .dress-code{display:flex;flex-direction:column-reverse;align-items:center;gap:.45rem}
+#itinerary .pastel-swatches{margin:0;gap:5px}
 #itinerary .event-card h4{line-height:1.07}
-#itinerary .wedding-event{flex-direction:row;gap:1.5rem}
-#itinerary .wedding-event .event-art{flex-shrink:0}
-#itinerary .wedding-event .event-copy{text-align:left}
+@media(min-width:761px){#itinerary .event-grid:not(.wedding-grid) h4{font-size:clamp(1.65rem,2.35vw,2rem)}}
 @media(max-width:760px){
  #itinerary .event-art{width:clamp(52px,17vw,82px);height:clamp(52px,17vw,82px);margin-bottom:0}
- #itinerary .event-card{padding:1.35rem 1rem;gap:.8rem}
+ #itinerary .event-card{padding:1.1rem 1rem 1.4rem;gap:.35rem}
  #itinerary .event-card h4{font-size:clamp(1.65rem,7.6vw,2.125rem);margin-bottom:.25rem}
  #itinerary .event-time{font-size:.82rem}
  #itinerary .event-description,#itinerary .dress-code{font-size:.78rem}
- #itinerary .event-copy{text-align:left}
  #itinerary .itinerary-zone{margin-top:1.25rem}
  #itinerary{padding:2.75rem 1rem 2.25rem}
  #itinerary .section-heading h2{font-size:clamp(2.5rem,10vw,4rem);margin:.55rem 0 1.65rem}
  #itinerary .day-heading{margin-bottom:.85rem}
 }
 @media(max-width:380px){
- #itinerary .event-card{gap:.55rem;padding-inline:.8rem}
+ #itinerary .event-card{padding-inline:.8rem}
  #itinerary .event-time{font-size:.78rem}
- #itinerary .dress-code .pastel-swatches{display:none}
 }
 @media(min-aspect-ratio:11/20) and (max-aspect-ratio:4/5){
  .union-title{top:21.9%}.union-title h1{font-size:9.85cqh}
