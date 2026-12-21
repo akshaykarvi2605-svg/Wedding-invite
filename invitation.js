@@ -392,13 +392,16 @@
   }
 
   const roll=$('roll'), tassel=$('tassel');
-  let amount=0,rollDrag=null,suppressClick=false;
+  let amount=0,rollDrag=null,suppressClick=false,firstReveal;
   const minRoll=35, maxRoll=224;
-  function setRoll(value,animate=false) {
+  function setRoll(value,animate=false,duration=.45) {
     amount=clamp(value);
-    roll.style.transition=animate&&!motion.matches?'height .45s ease':'none';
+    roll.style.transition=animate&&!motion.matches?`height ${duration}s ease-in-out`:'none';
     roll.style.height=(minRoll+amount*(maxRoll-minRoll))+'px';
-    roll.setAttribute('aria-hidden',String(amount<.98));
+    firstReveal?.disconnect();
+    roll.setAttribute('aria-hidden',String(amount<=.98));
+    $('unroll').setAttribute('aria-expanded',String(amount>.98));
+    tassel.setAttribute('aria-expanded',String(amount>.98));
     $('unroll').textContent=amount>.98?'Hide details':'Ceremony details';
   }
   function toggleRoll(){setRoll(amount>.98?0:1,true);}
@@ -419,7 +422,15 @@
     const changes={ArrowDown:amount+.1,ArrowUp:amount-.1,Home:0,End:1};
     if(e.key in changes){e.preventDefault();setRoll(changes[e.key]);}
   };
-  $('unroll').onclick=toggleRoll;setRoll(0);
+  $('unroll').onclick=toggleRoll;
+  // The scroll is the only date in this section. Reveal it once, then leave control to the guest.
+  if (!motion.matches && 'IntersectionObserver' in window) {
+    setRoll(0);
+    firstReveal=new IntersectionObserver(([entry])=>{
+      if (entry.isIntersecting && !rollDrag && amount===0) setRoll(1,true,1.25);
+    },{threshold:.5});
+    firstReveal.observe($('scrollObject'));
+  } else setRoll(1);
 
   const tickNodes=[...document.querySelectorAll('.count b')], ceremony=Date.parse('2027-02-28T12:14:00+05:30');
   function tick(){
