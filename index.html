@@ -5,14 +5,20 @@
 <title>Akshay &amp; Yashada · Wedding Invitation</title>
 <meta name="description" content="You are warmly invited to the wedding of Akshay Karvi and Yashada Ghady on 27 and 28 February 2027 at Kumudini Banquet, Avhyay Resort (K.T. Hill Resort), Virar.">
 <meta property="og:title" content="Akshay &amp; Yashada · Wedding Invitation"><meta property="og:description" content="With the blessings of Shiva and Parvati, join us on 27 and 28 February 2027 in Virar."><meta property="og:image" content="https://akshaykarvi2605-svg.github.io/Wedding-invite/assets/divine-preview.jpg?v=clasp6"><meta property="og:type" content="website">
-<link rel="icon" href="assets/seal.webp"><link rel="preload" as="image" href="assets/parvati.webp"><link rel="preload" as="image" href="assets/reach.webp"><link rel="preload" as="image" href="assets/ghats.webp"><link rel="preload" as="font" type="font/woff2" href="assets/greatvibes.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/cormorant-garamond.woff2" crossorigin><link rel="stylesheet" href="invitation.css?v=rsvp12"><script defer src="invitation.js?v=music13"></script>
+<link rel="icon" href="assets/seal.webp"><link rel="preload" as="image" href="assets/parvati.webp"><link rel="preload" as="image" href="assets/reach.webp"><link rel="preload" as="image" href="assets/ghats.webp"><link rel="preload" as="font" type="font/woff2" href="assets/greatvibes.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/cormorant-garamond.woff2" crossorigin><link rel="stylesheet" href="invitation.css?v=arrival14"><script defer src="invitation.js?v=arrival14"></script>
 <script>
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ document.documentElement.classList.add('roll-ready');
+ setTimeout(()=>document.documentElement.classList.remove('roll-ready'),6000);
+}
 if((!location.hash||location.hash==='#cover')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  document.documentElement.classList.add('prelude');
  setTimeout(()=>document.documentElement.classList.remove('prelude'),4800);
 }
 </script>
 <style>
+.roll-ready #roll{height:22px}
+.prelude .start-scene{visibility:hidden}
 .prelude .divine :is(.union-title,.union-foot,.union){visibility:hidden}
 .prelude .divine .vision{opacity:1;visibility:visible}
 .itinerary{padding:clamp(3.5rem,7vw,6.5rem) max(6vw,calc((100vw - 1150px)/2));background:#f9f3e6;text-align:center;border-bottom:1px solid #cbbc9f}
@@ -76,6 +82,7 @@ if((!location.hash||location.hash==='#cover')&&!matchMedia('(prefers-reduced-mot
     <p class="place-name">Virar, Maharashtra</p>
     <a id="openInvite" class="discover" href="#entrance">Open invitation <svg viewBox="0 0 18 10" width="14" height="8" aria-hidden="true"><path d="M1 1 9 9 17 1" stroke="currentColor" fill="none" stroke-width="1.5"/></svg></a>
   </div>
+  <button id="startInvite" class="start-scene" type="button" aria-label="Open invitation with music" hidden><span class="discover"><svg class="icon" aria-hidden="true"><use href="#sound"/></svg>Open invitation</span></button>
   <button id="skipScene" class="skip-scene" type="button" aria-label="Skip the opening animation" hidden><span>Skip <svg viewBox="0 0 15 12" width="14" height="12" aria-hidden="true"><path d="m1 1 5 5-5 5m7-10 5 5-5 5" fill="none" stroke="currentColor"/></svg></span></button>
 </section>
 <div class="silk-ribbon" aria-hidden="true"><i></i><svg><use href="#lotus"/></svg><i></i></div>
@@ -166,7 +173,7 @@ if((!location.hash||location.hash==='#cover')&&!matchMedia('(prefers-reduced-mot
 </section>
 </main>
 <footer><div class="signoff">Akshay <em>&amp;</em> Yashada</div><p class="credits">With best compliments from<br><span>Netra &amp; Mahendra Karvi<br>Ashwini &amp; Paarth Nair</span></p><div class="foot-actions"><a id="saveInvite" href="assets/divine-preview.jpg?v=clasp6" download="Akshay-Yashada.jpg">Save invitation</a><button id="share">Share invitation</button><a href="https://wa.me/?text=You%20are%20invited%20to%20Akshay%20%26%20Yashada%E2%80%99s%20wedding%20on%2027%20and%2028%20February%202027.%20https%3A%2F%2Fakshaykarvi2605-svg.github.io%2FWedding-invite%2F" target="_blank" rel="noopener">WhatsApp</a><button id="replay">Replay invitation</button></div><p id="shareStatus" role="status"></p></footer>
-<audio id="score" loop preload="auto" src="assets/ullam-paadum-17.mp3"></audio>
+<audio id="score" playsinline loop preload="auto" src="assets/ullam-paadum-17.mp3"></audio>
 <script>
 (()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('arriving');observer.unobserve(entry.target);}}},{threshold:.15});document.querySelectorAll('#itinerary .event-card').forEach((card,i)=>{card.style.setProperty('--stagger',(i%3)*85+'ms');observer.observe(card);});})();
 </script>

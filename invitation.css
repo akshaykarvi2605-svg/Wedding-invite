@@ -423,3 +423,23 @@ footer .foot-actions{display:grid;grid-template-columns:repeat(2,auto);column-ga
 footer .foot-actions>*{font-size:.9rem}
 @media(max-width:360px){footer .foot-actions{column-gap:.8rem}footer .foot-actions>*{font-size:.82rem}}
 @media(prefers-reduced-motion:no-preference){#confirmation:not([hidden]){animation:replyIn .4s ease-out}@keyframes replyIn{from{opacity:0;transform:translateY(8px)}}}
+
+/* If the browser needs a tap for sound, the opening artwork is the play control. */
+.divine.awaiting .union,.divine.awaiting .union-foot{visibility:hidden}
+.divine.awaiting .vision{visibility:visible;opacity:1}
+.divine.awaiting .union-title{top:25%}
+.divine:is(.awaiting,.staging) .witnesses{transform:translate3d(0,6%,0) scale(1.035)}
+.start-scene{position:absolute;inset:0;z-index:5;width:100%;height:100%;cursor:pointer;touch-action:pan-y pinch-zoom}
+.start-scene .discover{position:absolute;left:50%;top:51%;margin:0;translate:-50% -50%;white-space:nowrap;gap:10px}
+.start-scene:focus-visible .discover{outline:2px solid #702333;outline-offset:5px}
+@media(max-aspect-ratio:4/5){
+  .divine.awaiting .union-title{top:26%}
+  .start-scene .discover{top:53%}
+}
+@media(max-height:480px) and (min-aspect-ratio:4/5){
+  .divine.awaiting .union-title{top:22%}
+  .start-scene .discover{top:44%}
+}
+.date-section{overflow-anchor:none}
+.date-section .scroll-mount{justify-content:flex-start}
+

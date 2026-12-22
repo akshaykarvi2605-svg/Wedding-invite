@@ -29,48 +29,92 @@
   window.addEventListener('resize', scheduleProgress);
   updateProgress();
 
-  // Start at the first sample of the prepared loop. Try again on a real gesture if needed.
-  const audio=$('score'),music=$('music'),soundLabel=music.querySelector('span');
-  let wanted=true,started=false,attempt=0;
-  const activation=['touchend','click','keydown'];
+  // Keep the guest's choice separate from a pause caused by leaving the page.
+  const audio=$('score'), music=$('music'), soundLabel=music.querySelector('span');
+  let wanted=true, focused=document.hasFocus(), away=false, frozen=false, attempt=0;
+  let pending=false, waitingForTap=false;
+  const foreground=()=>focused && !document.hidden && !away && !frozen;
   function showSound(label){
     soundLabel.textContent=label;
-    music.setAttribute('aria-pressed',String(!audio.paused && !audio.muted));
-    music.title=audio.paused?'Play music':'Pause music';
+    const audible=!audio.paused && !audio.muted && foreground() && wanted;
+    music.setAttribute('aria-pressed',String(audible));
+    music.title=audible?'Pause music':'Play music';
   }
-  function disarm(){
-    for(const type of activation)document.removeEventListener(type,allowSound,true);
-  }
-  function allowSound(e){
-    if(!wanted||started||!e.isTrusted||music.contains(e.target))return;
-    if(e.type==='keydown'&&(e.ctrlKey||e.altKey||e.metaKey||e.repeat||!['Enter',' '].includes(e.key)))return;
-    if(audio.paused)playSound();
+  function pauseSound(){
+    ++attempt;
+    pending=false;
+    audio.pause();
+    showSound(wanted?'Paused':'Sound off');
   }
   function playSound(){
+    if(!wanted || !foreground() || pending || !audio.paused)return;
     const id=++attempt;
-    wanted=true;
+    pending=true;
+    waitingForTap=false;
     audio.muted=false;
     if(audio.error)audio.load();
     const denied=err=>{
-      if(id!==attempt||!wanted)return;
-      showSound(err.name==='NotAllowedError'?'Tap for music':'Retry music');
+      if(id!==attempt)return;
+      pending=false;
+      waitingForTap=true;
+      showSound(err.name==='NotAllowedError'?'Music':'Retry music');
+      showOpening();
     };
-    try { audio.play()?.catch(denied) }catch(err){denied(err)}
+    try{audio.play()?.catch(denied)}catch(err){denied(err)}
   }
   audio.volume=.58;
+  audio.addEventListener('play',()=>{
+    if(!wanted || !foreground())pauseSound();
+  });
   audio.addEventListener('playing',()=>{
-    if(!wanted){audio.pause();return}
-    started=true;disarm();showSound('Sound on');
+    if(!wanted || !foreground()){pauseSound();return}
+    if(audio.paused)return;
+    pending=false;
+    waitingForTap=false;
+    showSound('Sound on');
+    if(cover.classList.contains('awaiting'))playScene();
   });
-  audio.addEventListener('pause',()=>showSound('Sound off'));
-  audio.addEventListener('error',()=>showSound('Retry music'));
+  audio.addEventListener('pause',()=>{
+    if(audio.paused)showSound(wanted && !foreground()?'Paused':'Sound off');
+  });
+  audio.addEventListener('error',()=>{
+    pending=false;
+    if(wanted)showSound('Retry music');
+  });
+  function syncPlayback(){
+    if(!foreground())pauseSound();
+    else if(wanted && waitingForTap)showSound('Music');
+    else if(wanted)playSound();
+  }
+  window.addEventListener('blur',()=>{focused=false;syncPlayback()});
+  window.addEventListener('focus',()=>{focused=true;syncPlayback()});
+  window.addEventListener('pagehide',()=>{away=true;syncPlayback()});
+  window.addEventListener('pageshow',()=>{away=false;focused=document.hasFocus();syncPlayback()});
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden)focused=document.hasFocus();
+    syncPlayback();
+  });
+  document.addEventListener('freeze',()=>{frozen=true;syncPlayback()});
+  document.addEventListener('resume',()=>{frozen=false;focused=document.hasFocus();syncPlayback()});
   music.addEventListener('click',()=>{
-    if(!audio.paused){
-      ++attempt;wanted=false;disarm();audio.pause();showSound('Sound off');
-    }else playSound();
+    if(!audio.paused || pending){
+      wanted=false;
+      pauseSound();
+    }else{
+      wanted=true;
+      playSound();
+    }
   });
-  for(const type of activation)document.addEventListener(type,allowSound,{capture:true,passive:true});
-  playSound();
+  // On a browser that requires activation, play within the actual guest gesture.
+  function allowSound(event){
+    if(!event.isTrusted || music.contains(event.target) || $('startInvite').contains(event.target))return;
+    if(event.type==='keydown' && (event.ctrlKey || event.altKey || event.metaKey || event.repeat || !['Enter',' '].includes(event.key)))return;
+    if(waitingForTap && wanted)playSound();
+  }
+  for(const type of ['touchend','click','keydown']){
+    document.addEventListener(type,allowSound,{capture:true,passive:true});
+  }
+
 
   const entrance = $('entrance'), curtains = $('curtains'), sheet = $('coupleSheet');
   let partAmount = 0, curtainDrag = null, revealTimer;
@@ -119,7 +163,6 @@
     finishEntrance();
   };
 
-  document.documentElement.classList.remove('prelude');
   const cover=$('cover'), union=$('union'), skip=$('skipScene');
   let animationEnd,loadingTimer,cue=0;
   for(let i=0;i<21;i++){
@@ -133,7 +176,9 @@
     clearTimeout(loadingTimer);
     cancelAnimationFrame(gestureFrame);
     if(rig && (cover.classList.contains('playing')||union.disabled))render(3800);
-    cover.classList.remove('playing','staging','paused');
+    cover.classList.remove('playing','staging','paused','awaiting');
+    $('startInvite').hidden=true;
+    showOpening();
     skip.hidden=true;
     union.disabled=!handCtx;
     $('openInvite').removeAttribute('tabindex');
@@ -394,7 +439,19 @@
     location.reload();
   };
   $('openInvite').addEventListener('click',()=>{focusOnReveal=true;finishScene()});
-  if(!location.hash || location.hash==='#cover')playScene();else finishScene();
+  function showOpening(){document.documentElement.classList.remove('prelude')}
+  $('startInvite').onclick=()=>{
+    // Do both on the same click for Safari. The animation can still run offline.
+    playSound();
+    $('openInvite').firstChild.nodeValue='Continue ';
+    playScene();
+  };
+  if((!location.hash || location.hash==='#cover') && !motion.matches){
+    cover.classList.add('awaiting');
+    $('startInvite').hidden=false;
+    setTimeout(showOpening,350);
+  }else finishScene();
+  playSound();
   motion.addEventListener?.('change',finishScene);
   if('IntersectionObserver' in window){
     new IntersectionObserver(([entry])=>{
@@ -420,46 +477,110 @@
     petals.append(petal);
   }
 
-  const roll=$('roll'), tassel=$('tassel');
-  let amount=0,rollDrag=null,suppressClick=false,firstReveal;
-  const minRoll=35, maxRoll=224;
-  function setRoll(value,animate=false,duration=.45) {
+  const roll=$('roll'), tassel=$('tassel'), mount=$('scrollObject').parentElement;
+  const mast=document.querySelector('.mast');
+  const minRoll=22, maxRoll=roll.firstElementChild.offsetHeight || 224;
+  let amount=0,rollDrag=null,suppressClick=false;
+  let armed=true,revealDelay=0,rollFrame=0,visibleSince=0;
+  function setRoll(value,animate=false,duration=.58) {
     amount=clamp(value);
-    roll.style.transition=animate&&!motion.matches?`height ${duration}s ease-in-out`:'none';
+    roll.style.transition=animate&&!motion.matches?'height '+duration+'s cubic-bezier(.42,.04,.25,1)':'none';
     roll.style.height=(minRoll+amount*(maxRoll-minRoll))+'px';
-    firstReveal?.disconnect();
-    roll.setAttribute('aria-hidden',String(amount<=.98));
-    $('unroll').setAttribute('aria-expanded',String(amount>.98));
-    tassel.setAttribute('aria-expanded',String(amount>.98));
-    $('unroll').textContent=amount>.98?'Hide details':'Ceremony details';
+    const open=amount>.98;
+    roll.setAttribute('aria-hidden',String(!open));
+    $('unroll').setAttribute('aria-expanded',String(open));
+    tassel.setAttribute('aria-expanded',String(open));
+    $('unroll').textContent=open?'Hide details':'Ceremony details';
   }
-  function toggleRoll(){setRoll(amount>.98?0:1,true);}
+  function cancelReveal(){
+    clearTimeout(revealDelay);
+    revealDelay=0;
+    visibleSince=0;
+  }
+  function manualRoll(){
+    cancelReveal();
+    armed=false;
+  }
+  function toggleRoll(){
+    manualRoll();
+    setRoll(amount>.98?0:1,true,amount > .98 ? .65 : 1.25);
+  }
   tassel.onpointerdown=e=>{
     if(!e.isPrimary||e.button!==0)return;
+    manualRoll();
     const shown=(roll.getBoundingClientRect().height-minRoll)/(maxRoll-minRoll);
-    setRoll(shown);rollDrag={id:e.pointerId,y:e.clientY,start:amount};suppressClick=false;tassel.setPointerCapture(e.pointerId);
+    setRoll(shown);
+    rollDrag={id:e.pointerId,y:e.clientY,start:amount};
+    suppressClick=false;
+    tassel.setPointerCapture(e.pointerId);
   };
   tassel.onpointermove=e=>{
     if(rollDrag?.id!==e.pointerId)return;
     const delta=e.clientY-rollDrag.y;
     if(Math.abs(delta)>4)suppressClick=true;
-    setRoll(rollDrag.start+delta/(maxRoll-minRoll));
+    if(suppressClick)setRoll(rollDrag.start+delta/(maxRoll-minRoll));
   };
-  tassel.onpointerup=tassel.onpointercancel=e=>{if(rollDrag?.id===e.pointerId){rollDrag=null;if(e.type==='pointercancel')suppressClick=true;}};
-  tassel.onclick=e=>{if(!suppressClick||e.detail===0)toggleRoll();suppressClick=false;};
+  tassel.onpointerup=tassel.onpointercancel=e=>{
+    if(rollDrag?.id!==e.pointerId)return;
+    rollDrag=null;
+    if(e.type==='pointercancel')suppressClick=true;
+    if(suppressClick)setRoll(amount>=.5?1:0,true);
+  };
+  tassel.onclick=e=>{if(!suppressClick||e.detail===0)toggleRoll();suppressClick=false};
   tassel.onkeydown=e=>{
     const changes={ArrowDown:amount+.1,ArrowUp:amount-.1,Home:0,End:1};
-    if(e.key in changes){e.preventDefault();setRoll(changes[e.key]);}
+    if(e.key in changes){e.preventDefault();manualRoll();setRoll(changes[e.key]);}
   };
   $('unroll').onclick=toggleRoll;
-  // The scroll is the only date in this section. Reveal it once, then leave control to the guest.
-  if (!motion.matches && 'IntersectionObserver' in window) {
-    setRoll(0);
-    firstReveal=new IntersectionObserver(([entry])=>{
-      if (entry.isIntersecting && !rollDrag && amount===0) setRoll(1,true,1.25);
-    },{threshold:.5});
-    firstReveal.observe($('scrollObject'));
-  } else setRoll(1);
+
+  // Measure the reserved space, never the changing height of the rolled paper.
+  // Start after a brief rest, or during a slow continuous scroll. Manual changes win.
+  function checkRoll(settled=false){
+    if(motion.matches || rollDrag || document.hidden){cancelReveal();return}
+    const box=mount.getBoundingClientRect();
+    const top=mast.getBoundingClientRect().bottom;
+    const visible=Math.min(innerHeight,box.bottom)-Math.max(top,box.top);
+    if(visible<=0){
+      cancelReveal();
+      if(!armed || amount!==0)setRoll(0);
+      armed=true;
+      return;
+    }
+    if(!armed)return;
+    const enough=visible>=.68*Math.min(box.height,innerHeight-top) && box.top>=top-100;
+    if(!enough){cancelReveal();return}
+    const now=performance.now();
+    if(!visibleSince)visibleSince=now;
+    const remaining=650-(now-visibleSince);
+    if(!settled && remaining>0){
+      clearTimeout(revealDelay);
+      revealDelay=setTimeout(()=>checkRoll(true),Math.min(240,remaining));
+      return;
+    }
+    cancelReveal();
+    armed=false;
+    setRoll(1,true,1.85);
+  }
+  function scheduleRoll(){
+    if(rollFrame)return;
+    rollFrame=requestAnimationFrame(()=>{rollFrame=0;checkRoll()});
+  }
+  function initRoll(){
+    cancelReveal();
+    armed=!motion.matches;
+    setRoll(armed?0:1);
+    document.documentElement.classList.remove('roll-ready');
+    scheduleRoll();
+  }
+  for(const event of ['scroll','resize','pageshow','hashchange']){
+    window.addEventListener(event,scheduleRoll,{passive:true});
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)cancelReveal();else scheduleRoll();
+  });
+  motion.addEventListener?.('change',initRoll);
+  initRoll();
+
 
   const tickNodes=[...document.querySelectorAll('.count b')], ceremony=Date.parse('2027-02-28T12:14:00+05:30');
   function tick(){
