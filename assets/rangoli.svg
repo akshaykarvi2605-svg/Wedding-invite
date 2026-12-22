@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-302 -302 604 604" fill="none" stroke="#cc9548" stroke-width="1.7" stroke-linejoin="round">
+<defs>
+<g id="spoke"><path d="M0-15 Q-47-57 0-107 Q47-57 0-15Z M0-37 Q-23-68 0-96 Q23-68 0-37Z"/><path d="M0-56 Q-10-75 0-86 Q10-75 0-56" fill="#cc9548"/></g>
+<g id="bud"><path d="M0-130 C-7-159-43-162 0-224 C43-162 7-159 0-130Z M0-152 Q-28-181 0-210 Q28-181 0-152Z"/><path d="M0-172 Q-11-186 0-198 Q11-186 0-172Z" fill="#cc9548"/><circle cy="-233" r="3" fill="#cc9548"/></g>
+<g id="rim"><path d="M-25-239 Q-9-246 0-280 Q9-246 25-239 M-19-239 Q-5-246 0-260 Q5-246 19-239"/><circle cy="-291" r="3.4" fill="#cc9548"/><circle cy="-271" r="1.7"/></g>
+<g id="curl"><path d="M0-180 C22-134 -11-128 -11-145 C-11-156 0-157 0-150 C0-145 -6-145 -6-148 M0-180 C-22-134 11-128 11-145 C11-156 0-157 0-150 C0-145 6-145 6-148"/><circle cy="-194" r="3.6" fill="#cc9548"/></g>
+</defs>
+<circle r="12"/><use href="#spoke" transform="rotate(0)"/>
+<use href="#spoke" transform="rotate(30)"/>
+<use href="#spoke" transform="rotate(60)"/>
+<use href="#spoke" transform="rotate(90)"/>
+<use href="#spoke" transform="rotate(120)"/>
+<use href="#spoke" transform="rotate(150)"/>
+<use href="#spoke" transform="rotate(180)"/>
+<use href="#spoke" transform="rotate(210)"/>
+<use href="#spoke" transform="rotate(240)"/>
+<use href="#spoke" transform="rotate(270)"/>
+<use href="#spoke" transform="rotate(300)"/>
+<use href="#spoke" transform="rotate(330)"/><circle r="109"/><circle r="114"/><circle r="122" stroke-dasharray="1 7" stroke-linecap="round" stroke-width="4"/><circle r="128"/>
+<use href="#bud" transform="rotate(0)"/>
+<use href="#bud" transform="rotate(15)"/>
+<use href="#bud" transform="rotate(30)"/>
+<use href="#bud" transform="rotate(45)"/>
+<use href="#bud" transform="rotate(60)"/>
+<use href="#bud" transform="rotate(75)"/>
+<use href="#bud" transform="rotate(90)"/>
+<use href="#bud" transform="rotate(105)"/>
+<use href="#bud" transform="rotate(120)"/>
+<use href="#bud" transform="rotate(135)"/>
+<use href="#bud" transform="rotate(150)"/>
+<use href="#bud" transform="rotate(165)"/>
+<use href="#bud" transform="rotate(180)"/>
+<use href="#bud" transform="rotate(195)"/>
+<use href="#bud" transform="rotate(210)"/>
+<use href="#bud" transform="rotate(225)"/>
+<use href="#bud" transform="rotate(240)"/>
+<use href="#bud" transform="rotate(255)"/>
+<use href="#bud" transform="rotate(270)"/>
+<use href="#bud" transform="rotate(285)"/>
+<use href="#bud" transform="rotate(300)"/>
+<use href="#bud" transform="rotate(315)"/>
+<use href="#bud" transform="rotate(330)"/>
+<use href="#bud" transform="rotate(345)"/><use href="#curl" transform="rotate(7.5)"/>
+<use href="#curl" transform="rotate(22.5)"/>
+<use href="#curl" transform="rotate(37.5)"/>
+<use href="#curl" transform="rotate(52.5)"/>
+<use href="#curl" transform="rotate(67.5)"/>
+<use href="#curl" transform="rotate(82.5)"/>
+<use href="#curl" transform="rotate(97.5)"/>
+<use href="#curl" transform="rotate(112.5)"/>
+<use href="#curl" transform="rotate(127.5)"/>
+<use href="#curl" transform="rotate(142.5)"/>
+<use href="#curl" transform="rotate(157.5)"/>
+<use href="#curl" transform="rotate(172.5)"/>
+<use href="#curl" transform="rotate(187.5)"/>
+<use href="#curl" transform="rotate(202.5)"/>
+<use href="#curl" transform="rotate(217.5)"/>
+<use href="#curl" transform="rotate(232.5)"/>
+<use href="#curl" transform="rotate(247.5)"/>
+<use href="#curl" transform="rotate(262.5)"/>
+<use href="#curl" transform="rotate(277.5)"/>
+<use href="#curl" transform="rotate(292.5)"/>
+<use href="#curl" transform="rotate(307.5)"/>
+<use href="#curl" transform="rotate(322.5)"/>
+<use href="#curl" transform="rotate(337.5)"/>
+<use href="#curl" transform="rotate(352.5)"/><circle r="240"/><circle r="245"/><use href="#rim" transform="rotate(0)"/>
+<use href="#rim" transform="rotate(11.25)"/>
+<use href="#rim" transform="rotate(22.5)"/>
+<use href="#rim" transform="rotate(33.75)"/>
+<use href="#rim" transform="rotate(45)"/>
+<use href="#rim" transform="rotate(56.25)"/>
+<use href="#rim" transform="rotate(67.5)"/>
+<use href="#rim" transform="rotate(78.75)"/>
+<use href="#rim" transform="rotate(90)"/>
+<use href="#rim" transform="rotate(101.25)"/>
+<use href="#rim" transform="rotate(112.5)"/>
+<use href="#rim" transform="rotate(123.75)"/>
+<use href="#rim" transform="rotate(135)"/>
+<use href="#rim" transform="rotate(146.25)"/>
+<use href="#rim" transform="rotate(157.5)"/>
+<use href="#rim" transform="rotate(168.75)"/>
+<use href="#rim" transform="rotate(180)"/>
+<use href="#rim" transform="rotate(191.25)"/>
+<use href="#rim" transform="rotate(202.5)"/>
+<use href="#rim" transform="rotate(213.75)"/>
+<use href="#rim" transform="rotate(225)"/>
+<use href="#rim" transform="rotate(236.25)"/>
+<use href="#rim" transform="rotate(247.5)"/>
+<use href="#rim" transform="rotate(258.75)"/>
+<use href="#rim" transform="rotate(270)"/>
+<use href="#rim" transform="rotate(281.25)"/>
+<use href="#rim" transform="rotate(292.5)"/>
+<use href="#rim" transform="rotate(303.75)"/>
+<use href="#rim" transform="rotate(315)"/>
+<use href="#rim" transform="rotate(326.25)"/>
+<use href="#rim" transform="rotate(337.5)"/>
+<use href="#rim" transform="rotate(348.75)"/></svg>

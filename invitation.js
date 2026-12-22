@@ -458,13 +458,53 @@
   deck.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();toCard(deckIndex+(e.key==='ArrowRight'?1:-1));}};
   window.addEventListener('resize',syncDeck);syncDeck();
 
-  function openDoors(){
-    const open=!$('doorframe').classList.contains('doors-open');
-    $('doorframe').classList.toggle('doors-open',open);$('address').inert=!open;$('address').setAttribute('aria-hidden',String(!open));
-    $('doorHit').hidden=open;$('openDoors').textContent=open?'Hide address':'View address';$('openDoors').setAttribute('aria-expanded',String(open));
-    if(open)$('address').querySelector('a').focus({preventScroll:true});
+  const frame=$('doorframe'), doorHit=$('doorHit');
+  let closeTimer,nightObserver;
+  // The address and map remain accessible throughout the reveal.
+  function revealGarden(){
+    nightObserver?.disconnect();
+    clearTimeout(closeTimer);
+    frame.classList.add('doors-open');
+    doorHit.setAttribute('aria-label','Replay the mandap reveal');
   }
-  $('openDoors').onclick=openDoors;$('doorHit').onclick=openDoors;
+  if (typeof IntersectionObserver==='function' && !motion.matches){
+    frame.classList.add('waiting');
+    doorHit.hidden=false;
+    nightObserver=new IntersectionObserver(([entry])=>{
+      if(entry.intersectionRatio>=.38)revealGarden();
+    },{threshold:.38});
+    nightObserver.observe(frame);
+    doorHit.onclick=()=>{
+      if(!frame.classList.contains('doors-open'))return revealGarden();
+      frame.classList.remove('doors-open');
+      doorHit.setAttribute('aria-label','Open the mandap doors');
+      closeTimer=setTimeout(revealGarden,1180);
+    };
+  }
+  motion.addEventListener?.('change',()=>{
+    if(motion.matches){revealGarden();doorHit.hidden=true;}
+  });
+  const copyAddress=$('copyAddress'),copyStatus=$('copyStatus');
+  let clearCopy;
+  copyAddress.onclick=async()=>{
+    clearTimeout(clearCopy);
+    const source=$('address');
+    const lines=Array.from(source.children,node=>node.innerText.trim());
+    const fullAddress=lines.join('\n');
+    try{
+      await navigator.clipboard.writeText(fullAddress);
+      copyStatus.textContent='Address copied.';
+    }catch{
+      const selection=window.getSelection();
+      const range=document.createRange();
+      range.selectNodeContents(source);
+      selection.removeAllRanges();selection.addRange(range);
+      copyStatus.textContent='Address selected. Use Copy to save it.';
+    }
+    clearCopy=setTimeout(()=>{
+      copyStatus.textContent='';
+    },3400);
+  };
   let sending=false, pending=null;
   $('blessForm').onsubmit=async e=>{
     e.preventDefault();if(sending)return;
