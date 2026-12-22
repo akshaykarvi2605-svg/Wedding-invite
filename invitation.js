@@ -6,8 +6,10 @@
   const clamp = (v, min=0, max=1) => Math.max(min, Math.min(max,v));
   const canonical = 'https://akshaykarvi2605-svg.github.io/Wedding-invite/';
 
+  const isSealed=()=>document.documentElement.classList.contains('sealed');
   const menu = $('menu'), menuButton = $('menuToggle');
   function showMenu(open) {
+    if(open && isSealed())return;
     menu.hidden = !open;
     menuButton.setAttribute('aria-expanded', String(open));
   }
@@ -58,7 +60,6 @@
       pending=false;
       waitingForTap=true;
       showSound(err.name==='NotAllowedError'?'Music':'Retry music');
-      showOpening();
     };
     try{audio.play()?.catch(denied)}catch(err){denied(err)}
   }
@@ -72,7 +73,7 @@
     pending=false;
     waitingForTap=false;
     showSound('Sound on');
-    if(cover.classList.contains('awaiting'))playScene();
+    music.closest('.mast').classList.add('has-sound');
   });
   audio.addEventListener('pause',()=>{
     if(audio.paused)showSound(wanted && !foreground()?'Paused':'Sound off');
@@ -107,7 +108,7 @@
   });
   // On a browser that requires activation, play within the actual guest gesture.
   function allowSound(event){
-    if(!event.isTrusted || music.contains(event.target) || $('startInvite').contains(event.target))return;
+    if(isSealed() || !event.isTrusted || music.contains(event.target) || $('startInvite').contains(event.target))return;
     if(event.type==='keydown' && (event.ctrlKey || event.altKey || event.metaKey || event.repeat || !['Enter',' '].includes(event.key)))return;
     if(waitingForTap && wanted)playSound();
   }
@@ -176,9 +177,7 @@
     clearTimeout(loadingTimer);
     cancelAnimationFrame(gestureFrame);
     if(rig && (cover.classList.contains('playing')||union.disabled))render(3800);
-    cover.classList.remove('playing','staging','paused','awaiting');
-    $('startInvite').hidden=true;
-    showOpening();
+    cover.classList.remove('playing','staging','paused');
     skip.hidden=true;
     union.disabled=!handCtx;
     $('openInvite').removeAttribute('tabindex');
@@ -439,22 +438,28 @@
     location.reload();
   };
   $('openInvite').addEventListener('click',()=>{focusOnReveal=true;finishScene()});
-  function showOpening(){document.documentElement.classList.remove('prelude')}
+  // Only this button opens the invitation. Autoplay, focus and a swipe on
+  // the artwork must never advance the scene, including with reduced motion.
   $('startInvite').onclick=()=>{
-    // Do both on the same click for Safari. The animation can still run offline.
+    if(!isSealed())return;
+    if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+    document.documentElement.classList.remove('sealed');
+    window.scrollTo({top:0,behavior:'instant'});
     playSound();
-    $('openInvite').firstChild.nodeValue='Continue ';
     playScene();
+    cover.focus({preventScroll:true});
+    scheduleProgress();
+    scheduleRoll();
   };
-  if((!location.hash || location.hash==='#cover') && !motion.matches){
-    cover.classList.add('awaiting');
-    $('startInvite').hidden=false;
-    setTimeout(showOpening,350);
-  }else finishScene();
-  playSound();
-  motion.addEventListener?.('change',finishScene);
+  if(!isSealed() && scrollY===0)playScene();
+  if(!audio.paused && !audio.muted){
+    showSound('Sound on');
+    music.closest('.mast').classList.add('has-sound');
+  }else playSound();
+  motion.addEventListener?.('change',()=>{if(!isSealed())finishScene()});
   if('IntersectionObserver' in window){
     new IntersectionObserver(([entry])=>{
+      if(isSealed())return;
       if(!entry.isIntersecting){finishScene();cover.classList.add('paused')}
       else cover.classList.remove('paused');
     }).observe(cover);
@@ -536,7 +541,7 @@
   // Measure the reserved space, never the changing height of the rolled paper.
   // Start after a brief rest, or during a slow continuous scroll. Manual changes win.
   function checkRoll(settled=false){
-    if(motion.matches || rollDrag || document.hidden){cancelReveal();return}
+    if(isSealed() || motion.matches || rollDrag || document.hidden){cancelReveal();return}
     const box=mount.getBoundingClientRect();
     const top=mast.getBoundingClientRect().bottom;
     const visible=Math.min(innerHeight,box.bottom)-Math.max(top,box.top);
@@ -723,8 +728,6 @@
     }catch{status.textContent='We couldn’t confirm that change. Check your connection and try again.'}
     finally{clearTimeout(timeout);sending=false;controls.forEach(c=>c.disabled=false);syncCount()}
   }
-  if(location.hash==='#blessings')$('rsvp').scrollIntoView({behavior:'instant'});
-  if(location.hash==='#keepsakes')$('saveInvite').scrollIntoView({behavior:'instant'});
 
   $('share').onclick=async()=>{
     const status=$('shareStatus');status.textContent='';
@@ -734,6 +737,5 @@
       else status.textContent=canonical;
     } catch(error){if(error.name!=='AbortError')status.textContent=canonical;}
   };
-  if(!location.hash)history.scrollRestoration='manual';
 })();
 

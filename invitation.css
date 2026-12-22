@@ -424,22 +424,48 @@ footer .foot-actions>*{font-size:.9rem}
 @media(max-width:360px){footer .foot-actions{column-gap:.8rem}footer .foot-actions>*{font-size:.82rem}}
 @media(prefers-reduced-motion:no-preference){#confirmation:not([hidden]){animation:replyIn .4s ease-out}@keyframes replyIn{from{opacity:0;transform:translateY(8px)}}}
 
-/* If the browser needs a tap for sound, the opening artwork is the play control. */
-.divine.awaiting .union,.divine.awaiting .union-foot{visibility:hidden}
-.divine.awaiting .vision{visibility:visible;opacity:1}
-.divine.awaiting .union-title{top:25%}
-.divine:is(.awaiting,.staging) .witnesses{transform:translate3d(0,6%,0) scale(1.035)}
-.start-scene{position:absolute;inset:0;z-index:5;width:100%;height:100%;cursor:pointer;touch-action:pan-y pinch-zoom}
-.start-scene .discover{position:absolute;left:50%;top:51%;margin:0;translate:-50% -50%;white-space:nowrap;gap:10px}
-.start-scene:focus-visible .discover{outline:2px solid #702333;outline-offset:5px}
+/* The opening is a single screen. No invisible links, later chapters or
+   scrollable content exist in the layout until the button is activated. */
+html.sealed,html.sealed body{height:100%;overflow:hidden;overscroll-behavior:none;scroll-behavior:auto}
+.sealed :is(.skip,#menu,.brand,.progress,#replayScene,#menuToggle,footer),
+.sealed main > :not(#cover),.sealed .union-foot,.sealed #skipScene{display:none!important}
+.sealed .divine{
+  min-height:0;height:100vh;height:100dvh;touch-action:manipulation;
+}
+.sealed .union{visibility:hidden}
+.sealed .vision{display:block;visibility:visible;opacity:1}
+.sealed .union-title{top:25%}
+.sealed .witnesses,.divine.staging .witnesses{transform:translate3d(0,6%,0) scale(1.035)}
+/* Only offer a mute switch on the cover if music has already started. */
+.sealed .mast{display:none}
+.sealed .mast.has-sound{
+  display:flex;position:fixed;inset:auto max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) auto;
+  height:auto;padding:0;background:#fff8e9ed;border:1px solid #b6945666;border-radius:50%
+}
+.sealed #music{width:44px;height:44px;border-radius:50%}
+.sealed #music span{display:none}
+.start-scene{display:none}
+.sealed .start-scene{
+  position:absolute;display:inline-flex;left:50%;top:51%;translate:-50% -50%;
+  z-index:5;gap:10px;margin:0;white-space:nowrap;touch-action:manipulation;
+}
+.start-scene:focus-visible{outline:2px solid #702333;outline-offset:5px}
 @media(max-aspect-ratio:4/5){
-  .divine.awaiting .union-title{top:26%}
-  .start-scene .discover{top:53%}
+  .sealed .union-title{top:26%}
+  .sealed .start-scene{top:53%}
 }
 @media(max-height:480px) and (min-aspect-ratio:4/5){
-  .divine.awaiting .union-title{top:22%}
-  .start-scene .discover{top:44%}
+  .sealed .union-title{top:24%}
+  .sealed .union-title h1{font-size:min(13cqh,10cqw);margin-top:1.5cqh}
+  .sealed .trident{height:9cqh}
+  .sealed .start-scene{top:51%;min-height:44px}
 }
+@media(max-height:350px){
+  .sealed .witnesses{width:min(63cqh,100cqw)}
+  .sealed .union-title{top:22%}
+  .sealed .start-scene{top:50%}
+}
+
 .date-section{overflow-anchor:none}
 .date-section .scroll-mount{justify-content:flex-start}
 
