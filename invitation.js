@@ -5,7 +5,6 @@
   const behavior = () => motion.matches ? 'instant' : 'smooth';
   const clamp = (v, min=0, max=1) => Math.max(min, Math.min(max,v));
   const canonical = 'https://akshaykarvi2605-svg.github.io/Wedding-invite/';
-  const endpoint = 'https://akshay-yashada-blessings.justguppy64.chatgpt.site/api/blessings';
 
   const menu = $('menu'), menuButton = $('menuToggle');
   function showMenu(open) {
@@ -437,27 +436,9 @@
     const seconds=Math.max(0,Math.floor((ceremony-Date.now())/1000));
     const values=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
     values.forEach((v,i)=>{tickNodes[i].textContent=String(v).padStart(2,'0');});
-    if(!seconds) $('clockTitle').textContent='The wedding day has arrived.';
+    if(!seconds) $('clockTitle').closest('section').hidden=true;
   }
   tick();setInterval(()=>{if(!document.hidden)tick();},1000);document.addEventListener('visibilitychange',tick);
-  const deck=$('deck'),cards=[...deck.querySelectorAll('article')];
-  let deckIndex=0, deckFrame;
-  function syncDeck(){
-    deckFrame=0;
-    const center=deck.getBoundingClientRect().left+deck.clientWidth/2;
-    const gaps=cards.map(card=>Math.abs(card.getBoundingClientRect().left+card.offsetWidth/2-center));
-    deckIndex=gaps.indexOf(Math.min(...gaps));$('cardStatus').textContent=(deckIndex+1)+' of '+cards.length;
-    $('cardPrev').disabled=deckIndex===0;$('cardNext').disabled=deckIndex===cards.length-1;
-  }
-  function toCard(index){
-    const c=cards[clamp(index,0,cards.length-1)];
-    deck.scrollBy({left:c.getBoundingClientRect().left+c.offsetWidth/2-deck.getBoundingClientRect().left-deck.clientWidth/2,behavior:behavior()});
-  }
-  deck.onscroll=()=>{if(!deckFrame)deckFrame=requestAnimationFrame(syncDeck);};
-  $('cardPrev').onclick=()=>toCard(deckIndex-1);$('cardNext').onclick=()=>toCard(deckIndex+1);
-  deck.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();toCard(deckIndex+(e.key==='ArrowRight'?1:-1));}};
-  window.addEventListener('resize',syncDeck);syncDeck();
-
   const frame=$('doorframe'), doorHit=$('doorHit');
   let closeTimer,nightObserver;
   // The address and map remain accessible throughout the reveal.
@@ -505,22 +486,95 @@
       copyStatus.textContent='';
     },3400);
   };
-  let sending=false, pending=null;
-  $('blessForm').onsubmit=async e=>{
-    e.preventDefault();if(sending)return;
-    const name=$('guest').value.trim(),message=$('wish').value.trim(),status=$('wishStatus');
-    if(!name||!message){status.textContent='Please add your name and a blessing.';return;}
-    if(!pending||pending.name!==name||pending.message!==message)pending={name,message,receipt:crypto.randomUUID()};
-    sending=true;$('sendWish').disabled=true;status.textContent='Sending your blessing…';
-    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+  const form=$('rsvpForm'),guest=$('guest'),guests=$('guests'),reply=$('confirmation'),status=$('rsvpStatus');
+  const receiptKey='akshay-yashada-rsvp-v1';
+  let sending=false,savedCount=0,receipt='',lastName='';
+  function readReceipt(){
     try{
-      const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pending),signal:controller.signal});
-      if(!res.ok)throw Error('Unavailable');
-      const saved=await res.json();if(!saved.saved||saved.receipt!==pending.receipt)throw Error('Unconfirmed');
-      $('blessForm').reset();pending=null;status.textContent='Thank you. Your blessing has been saved for Akshay and Yashada.';
-    } catch{status.textContent='Your blessing could not be confirmed. Your words are still here. Please try again.';}
-    finally{clearTimeout(timeout);sending=false;$('sendWish').disabled=false;}
-  };
+      const previous=JSON.parse(localStorage.getItem(receiptKey));
+      if(previous && typeof previous.receipt==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(previous.receipt)){
+        receipt=previous.receipt;
+        savedCount=Number.isInteger(previous.count)&&previous.count>=1&&previous.count<=999?previous.count:0;
+      }
+    }catch{}
+  }
+  function remember(){
+    // Keep an edit receipt, never the family name, on this browser.
+    try{localStorage.setItem(receiptKey,JSON.stringify({receipt,count:savedCount}))}catch{}
+  }
+  function syncCount(){
+    const n=guests.valueAsNumber;
+    $('less').disabled=sending||!(n>1);
+    $('more').disabled=sending||n>=999;
+  }
+  function stepBy(delta){
+    const n=guests.valueAsNumber;
+    guests.value=String(clamp((Number.isInteger(n)?n:0)+delta,1,999));
+    syncCount();
+  }
+  $('less').onclick=()=>stepBy(-1);
+  $('more').onclick=()=>stepBy(1);
+  guests.oninput=syncCount;
+  function showReply(moveFocus=false){
+    form.hidden=true;reply.hidden=false;
+    $('confirmWithdraw').hidden=true;$('responseOptions').hidden=false;
+    $('rsvpTitle').textContent='Thank you!';
+    $('result').textContent='Your RSVP is confirmed for '+savedCount+(savedCount===1?' person.':' people.');
+    if(moveFocus)$('result').focus({preventScroll:true});
+  }
+  function showForm(){
+    form.hidden=false;reply.hidden=true;
+    $('rsvpTitle').innerHTML=savedCount?'Edit your <em>reply.</em>':'Join <em>us.</em>';
+    $('sendRsvp').textContent=savedCount?'Update attendance':'Confirm attendance';
+    $('stopEdit').hidden=!savedCount;
+    guests.value=String(savedCount||1);guest.value=lastName;
+    status.textContent='';syncCount();
+  }
+  readReceipt();
+  if(savedCount)showReply();else syncCount();
+  $('edit').onclick=()=>{showForm();guest.focus()};
+  $('stopEdit').onclick=()=>{status.textContent='';showReply(true)};
+  $('withdraw').onclick=()=>{$('responseOptions').hidden=true;$('confirmWithdraw').hidden=false;$('keep').focus({preventScroll:true})};
+  $('keep').onclick=()=>{status.textContent='';showReply(true)};
+  $('remove').onclick=()=>saveReply(true);
+  form.onsubmit=e=>{e.preventDefault();saveReply(false)};
+  async function saveReply(withdraw){
+    if(sending||(!withdraw&&form.hidden)||(withdraw&&(!savedCount||!receipt)))return;
+    const name=guest.value.trim().normalize('NFC').replace(/\s+/gu,' ');
+    const count=guests.valueAsNumber;
+    if(!withdraw){
+      if(!name||name.length>80||!/\p{L}/u.test(name)){status.textContent='Please enter one name for your family.';guest.focus();return}
+      if(!Number.isInteger(count)||count<1||count>999){status.textContent='Please enter the number of people attending.';guests.focus();return}
+    }
+    if(!receipt){
+      receipt=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(Number(c)^crypto.getRandomValues(new Uint8Array(1))[0]&(15>>Number(c)/4)).toString(16));
+    }
+    remember();
+    sending=true;
+    const controls=[guest,guests,$('sendRsvp'),$('stopEdit'),$('keep'),$('remove')];
+    controls.forEach(c=>c.disabled=true);syncCount();
+    status.textContent=withdraw?'Withdrawing…':'Saving your RSVP…';
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),16000);
+    try{
+      const body=withdraw?{receipt,action:'withdraw'}:{receipt,name,guests:count};
+      const result=await fetch(form.action,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:controller.signal});
+      const data=await result.json();
+      if(result.status===422){status.textContent=data.error||'Please check your reply.';return}
+      if(!result.ok||(withdraw?!data.withdrawn:!data.saved||data.guests!==count))throw new Error('Not confirmed');
+      status.textContent='';
+      if(withdraw){
+        savedCount=0;lastName='';receipt='';
+        try{localStorage.removeItem(receiptKey)}catch{}
+        form.reset();showForm();status.textContent='Your RSVP has been withdrawn.';
+      }else{
+        lastName=name;savedCount=count;remember();showReply(true);
+      }
+    }catch{status.textContent='We couldn’t confirm that change. Check your connection and try again.'}
+    finally{clearTimeout(timeout);sending=false;controls.forEach(c=>c.disabled=false);syncCount()}
+  }
+  if(location.hash==='#blessings')$('rsvp').scrollIntoView({behavior:'instant'});
+  if(location.hash==='#keepsakes')$('saveInvite').scrollIntoView({behavior:'instant'});
+
   $('share').onclick=async()=>{
     const status=$('shareStatus');status.textContent='';
     try{
