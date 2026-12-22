@@ -29,18 +29,48 @@
   window.addEventListener('resize', scheduleProgress);
   updateProgress();
 
-  const audio = $('score'), music = $('music');
-  function soundState() {
-    const playing = !audio.paused;
-    music.setAttribute('aria-pressed',String(playing));
-    music.querySelector('span').textContent = playing ? 'Sound on' : 'Sound off';
+  // Start at the first sample of the prepared loop. Try again on a real gesture if needed.
+  const audio=$('score'),music=$('music'),soundLabel=music.querySelector('span');
+  let wanted=true,started=false,attempt=0;
+  const activation=['touchend','click','keydown'];
+  function showSound(label){
+    soundLabel.textContent=label;
+    music.setAttribute('aria-pressed',String(!audio.paused && !audio.muted));
+    music.title=audio.paused?'Play music':'Pause music';
   }
-  audio.volume=.38;
-  audio.addEventListener('play',soundState); audio.addEventListener('pause',soundState);
-  music.onclick=async()=>{
-    if(!audio.paused){ audio.pause(); soundState(); return; }
-    try { await audio.play(); } catch { music.querySelector('span').textContent='Retry sound'; }
-  };
+  function disarm(){
+    for(const type of activation)document.removeEventListener(type,allowSound,true);
+  }
+  function allowSound(e){
+    if(!wanted||started||!e.isTrusted||music.contains(e.target))return;
+    if(e.type==='keydown'&&(e.ctrlKey||e.altKey||e.metaKey||e.repeat||!['Enter',' '].includes(e.key)))return;
+    if(audio.paused)playSound();
+  }
+  function playSound(){
+    const id=++attempt;
+    wanted=true;
+    audio.muted=false;
+    if(audio.error)audio.load();
+    const denied=err=>{
+      if(id!==attempt||!wanted)return;
+      showSound(err.name==='NotAllowedError'?'Tap for music':'Retry music');
+    };
+    try { audio.play()?.catch(denied) }catch(err){denied(err)}
+  }
+  audio.volume=.58;
+  audio.addEventListener('playing',()=>{
+    if(!wanted){audio.pause();return}
+    started=true;disarm();showSound('Sound on');
+  });
+  audio.addEventListener('pause',()=>showSound('Sound off'));
+  audio.addEventListener('error',()=>showSound('Retry music'));
+  music.addEventListener('click',()=>{
+    if(!audio.paused){
+      ++attempt;wanted=false;disarm();audio.pause();showSound('Sound off');
+    }else playSound();
+  });
+  for(const type of activation)document.addEventListener(type,allowSound,{capture:true,passive:true});
+  playSound();
 
   const entrance = $('entrance'), curtains = $('curtains'), sheet = $('coupleSheet');
   let partAmount = 0, curtainDrag = null, revealTimer;
